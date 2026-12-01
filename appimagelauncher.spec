@@ -18,6 +18,11 @@ Patch1:		libappimage-offline-xdg.patch
 Patch2:		zsync2-outoffset.patch
 BuildRequires:	cmake
 BuildRequires:	ninja
+BuildRequires:	make
+BuildRequires:	autoconf
+BuildRequires:	automake
+BuildRequires:	libtool-base
+BuildRequires:	qmake5
 BuildRequires:	xxd
 BuildRequires:	qt5-linguist-tools
 BuildRequires:	argagg
