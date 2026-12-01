@@ -1,0 +1,21 @@
+The beta-3 libappimage pin clones xdg-utils-cxx from git master at build time.
+Point ExternalProject at the vendored tree instead. Ninja also needs the
+static libraries listed as build byproducts.
+--- a/cmake/dependencies.cmake
++++ b/cmake/dependencies.cmake
+@@ -108,9 +108,12 @@
+ 
+         ExternalProject_Add(
+             XdgUtils-EXTERNAL
+-            GIT_REPOSITORY https://github.com/AppImageCommunity/xdg-utils-cxx.git
+-            GIT_TAG master
+-            GIT_SHALLOW On
++            SOURCE_DIR ${XDGUTILS_SOURCE_DIR}
++            DOWNLOAD_COMMAND ""
++            UPDATE_COMMAND ""
++            BUILD_BYPRODUCTS
++                ${CMAKE_CURRENT_BINARY_DIR}/XdgUtils-EXTERNAL-prefix/src/XdgUtils-EXTERNAL-build/src/DesktopEntry/libXdgUtilsDesktopEntry.a
++                ${CMAKE_CURRENT_BINARY_DIR}/XdgUtils-EXTERNAL-prefix/src/XdgUtils-EXTERNAL-build/src/BaseDir/libXdgUtilsBaseDir.a
+             CMAKE_ARGS
+             -DCMAKE_POSITION_INDEPENDENT_CODE=On
+             -DCMAKE_BUILD_TYPE=${CMAKE_BUILD_TYPE}

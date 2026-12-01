@@ -1,0 +1,38 @@
+Clang rejects passing off_t* (long*) to long long* on LP64. The zsync
+decompressor writes the output position through a long long*.
+
+zsclient.cpp includes the system zlib-ng header. With _FILE_OFFSET_BITS=64
+that header renames gzopen and gzseek to gzopen64 and gzseek64. The private
+zlib in lib/zlib is 1.2.1 and only defines the original names, so the
+updater fails to link. The aliases below are the names the caller already
+uses. On LP64 the offset types are the same width.
+--- a/lib/libzsync/zsync.c
++++ b/lib/libzsync/zsync.c
+@@ -836,7 +836,7 @@
+     struct z_stream_s strm;     /* Decompression object */
+     int url_type;               /* Compressed or not */
+     unsigned char *outbuf;      /* Working buffer to keep incomplete blocks of data */
+-    off_t outoffset;            /* and the position in that buffer */
++    long long outoffset;        /* and the position in that buffer */
+ };
+ 
+ /* Constructor */
+--- a/lib/zlib/gzio.c
++++ b/lib/zlib/gzio.c
+@@ -1002,4 +1002,15 @@
+     if (s->z_err != Z_STREAM_END) s->z_err = Z_OK;
+     s->z_eof = 0;
+     clearerr(s->file);
+ }
++
++/* zlib-ng renames gzopen and gzseek to these when _FILE_OFFSET_BITS is 64. */
++gzFile ZEXPORT gzopen64(const char *path, const char *mode)
++{
++    return gzopen(path, mode);
++}
++
++z_off_t ZEXPORT gzseek64(gzFile file, z_off_t offset, int whence)
++{
++    return gzseek(file, offset, whence);
++}
+
