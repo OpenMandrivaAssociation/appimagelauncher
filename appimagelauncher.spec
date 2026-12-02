@@ -29,8 +29,8 @@ BuildRequires:	argagg
 BuildRequires:	glibc-static-devel
 BuildRequires:	stdc++-static-devel
 # cmake(Boost) is also provided by cmake's FindBoost module, which does not
-# ship the headers. libappimage only needs the header-only Boost.Algorithm.
-BuildRequires:	lib64boost-core-devel
+# ship the headers. Boost.Algorithm lives in its own devel package.
+BuildRequires:	lib64boost_algorithm-devel
 BuildRequires:	cmake(nlohmann_json)
 BuildRequires:	pkgconfig(glib-2.0)
 BuildRequires:	pkgconfig(cairo)
