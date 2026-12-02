@@ -95,6 +95,8 @@ patch -p1 --fuzz=0 -d %{_builddir}/libappimage -i %{PATCH1}
 # The cmake macro forces BUILD_SHARED_LIBS and CMAKE_SKIP_RPATH. The
 # private libraries need an install rpath, and cpr must be static so it
 # is not installed into the system libdir.
+# qt5-linguist-tools ships lupdate in %{_libdir}/qt5/bin, not /usr/bin.
+export PATH="%{_libdir}/qt5/bin:${PATH}"
 %cmake \
 	-G Ninja \
 	-DCMAKE_SKIP_RPATH:BOOL=OFF \
